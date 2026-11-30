@@ -1,11 +1,24 @@
 # Blog Django
 
-Proyecto base de un blog web desarrollado con Django.
+Blog web desarrollado con Django. Permite publicar, editar y eliminar posts con imágenes, y tiene registro e inicio de sesión de usuarios. Es el proyecto integrador del curso.
 
-## Descripción
+## Tecnologías
 
-Este repositorio contiene la estructura inicial de un proyecto Django para construir un blog.
-Incluye la configuración base del proyecto (`blog_project`) y una aplicación llamada `posts`.
+- Python
+- Django
+- SQLite
+- Pillow (manejo de imágenes)
+- HTML y CSS
+
+## Funcionalidades principales
+
+- Listado de posts y página de detalle de cada post.
+- Crear, editar y eliminar posts desde la interfaz web (el borrado pide confirmación).
+- Imagen opcional por post; si un post no tiene imagen, las páginas se ven igual.
+- Registro de usuarios, inicio de sesión y cierre de sesión.
+- Página de perfil del usuario.
+- Rutas protegidas: crear, editar, eliminar posts y ver el perfil requieren sesión iniciada. Los visitantes anónimos pueden ver el listado y el detalle de los posts.
+- Panel de administración de Django en `/admin/`.
 
 ## Instalación
 
@@ -13,21 +26,16 @@ Clonar el repositorio:
 
 ```bash
 git clone https://github.com/Tobias-Cavodeassi/blog_django.git
-```
-
-Entrar a la carpeta del proyecto:
-
-```bash
 cd blog_django
 ```
 
-Crear entorno virtual:
+Crear el entorno virtual:
 
 ```bash
 python -m venv venv
 ```
 
-Activar entorno virtual:
+Activar el entorno virtual:
 
 En Windows PowerShell:
 
@@ -47,29 +55,19 @@ En Linux o macOS:
 source venv/bin/activate
 ```
 
-Instalar dependencias:
+Instalar las dependencias:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Aplicar las migraciones (crea la base de datos local):
+Crear la base de datos (migraciones):
 
 ```bash
 python manage.py migrate
 ```
 
-Crear un superusuario para acceder al panel de administración:
-
-```bash
-python manage.py createsuperuser
-```
-
-Panel de administración: http://127.0.0.1:8000/admin/ (desde ahí se cargan los posts).
-
-## Ejecución
-
-Levantar el servidor de desarrollo:
+Iniciar el servidor de desarrollo:
 
 ```bash
 python manage.py runserver
@@ -77,52 +75,30 @@ python manage.py runserver
 
 Abrir en el navegador: http://127.0.0.1:8000/
 
-## Aplicaciones
+## Cómo probar el proyecto desde cero
 
-- `posts`: aplicación inicial para manejar las publicaciones del blog. Incluye el modelo Post (título, contenido, autor, fecha de creación y estado), configurado en el panel de administración.
+El repositorio no incluye `db.sqlite3` ni la carpeta `media/` (son archivos locales). Se generan solos al ejecutar el proyecto:
 
-## Páginas disponibles
+1. Ejecutar `python manage.py migrate` para crear la base de datos.
+2. Registrarse en http://127.0.0.1:8000/usuarios/registro/ (o iniciar sesión si ya hay cuenta).
+3. Entrar a "Crear post", completar el formulario y subir una imagen. La carpeta `media/posts/` se crea automáticamente.
+4. Probar editar y eliminar el post, y cerrar sesión.
+5. Cerrar sesión y comprobar que http://127.0.0.1:8000/posts/crear/ redirige al login.
 
-- `/` : página de inicio.
-- `/acerca/` : página "Acerca de".
-- `/posts/` : listado de posts (página de ejemplo, sin base de datos todavía).
+## Panel de administración
 
-## Estructura de la app posts
-
-- `views.py`: vistas basadas en funciones que usan `render()`.
-- `urls.py`: rutas de la app, conectadas al proyecto con `include()`.
-- `templates/posts/`: `base.html` (layout con menú) y las páginas que heredan de él.
-- `static/posts/css/estilos.css`: estilos del sitio.
-
-## CRUD de posts
-
-Desde el sitio se pueden gestionar las publicaciones:
-
-- **Listar:** `/posts/`
-- **Ver detalle:** `/posts/<id>/`
-- **Crear:** `/posts/crear/`
-- **Editar:** `/posts/<id>/editar/`
-- **Eliminar:** `/posts/<id>/eliminar/` (pide confirmación antes de borrar)
-
-## Manejo de imágenes
-
-- El modelo `Post` tiene un campo `imagen` (`ImageField`), opcional.
-- Las imágenes se guardan en la carpeta `media/posts/`, configurada con `MEDIA_URL = '/media/'` y `MEDIA_ROOT = BASE_DIR / 'media'` en `settings.py`.
-- En desarrollo, `blog_project/urls.py` sirve los archivos de `media/` cuando `DEBUG` está activo.
-- El formulario usa `enctype="multipart/form-data"` y las vistas reciben el archivo con `request.FILES`.
-
-## Dependencia nueva
-
-Se instaló **Pillow**, necesaria para usar `ImageField`. Ya está incluida en `requirements.txt`:
+Para acceder a `/admin/` hay que crear un superusuario:
 
 ```bash
-pip install -r requirements.txt
+python manage.py createsuperuser
 ```
 
-## Cómo probar la carga de imágenes
+## Estructura del proyecto
 
-1. Aplicar las migraciones: `python manage.py migrate`
-2. Levantar el servidor: `python manage.py runserver`
-3. Entrar a http://127.0.0.1:8000/posts/crear/
-4. Completar el formulario, elegir una imagen y guardar.
-5. Verificar que la imagen se vea en el detalle del post y que el archivo esté en `media/posts/`.
+- `blog_project/`: configuración del proyecto (`settings.py`, `urls.py`).
+- `posts/`: app de los posts (modelo, formulario, vistas CRUD, templates y estilos).
+- `usuarios/`: app de usuarios (registro, login, logout y perfil).
+
+## Autor
+
+Tobías Cavodeassi - https://github.com/Tobias-Cavodeassi
