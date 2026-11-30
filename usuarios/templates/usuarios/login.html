@@ -1,0 +1,15 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Iniciar sesión | Blog Django{% endblock %}
+
+{% block content %}
+<section class="seccion">
+    <h2>Iniciar sesión</h2>
+    <form method="post" class="formulario">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="boton">Ingresar</button>
+    </form>
+    <p>¿No tenés cuenta? <a href="{% url 'usuarios:registro' %}">Registrate</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Mi perfil | Blog Django{% endblock %}
+
+{% block content %}
+<section class="seccion">
+    <h2>Mi perfil</h2>
+    <p><strong>Usuario:</strong> {{ user.username }}</p>
+    {% if user.email %}
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    {% endif %}
+    <p><strong>Miembro desde:</strong> {{ user.date_joined|date:"d/m/Y" }}</p>
+</section>
+{% endblock %}

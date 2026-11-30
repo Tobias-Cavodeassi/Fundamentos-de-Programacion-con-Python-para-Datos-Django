@@ -6,6 +6,7 @@ from django.urls import include, path
 urlpatterns = [
     path('admin/', admin.site.urls),
     # Las rutas de la app posts se definen en posts/urls.py
+    path('usuarios/', include('usuarios.urls')),
     path('', include('posts.urls')),
 ]
 
