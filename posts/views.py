@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404, redirect, render
+from django.contrib.auth.decorators import login_required
 
 from .forms import PostForm
 from .models import Post
@@ -27,6 +28,7 @@ def detalle_post(request, pk):
 
 
 # CREATE: muestra el formulario vacío (GET) o guarda el post nuevo (POST)
+@login_required
 def crear_post(request):
     if request.method == "POST":
         # request.FILES contiene la imagen subida
@@ -40,6 +42,7 @@ def crear_post(request):
 
 
 # UPDATE: carga el formulario con los datos del post (GET) o guarda los cambios (POST)
+@login_required
 def editar_post(request, pk):
     post = get_object_or_404(Post, pk=pk)
     if request.method == "POST":
@@ -53,6 +56,7 @@ def editar_post(request, pk):
 
 
 # DELETE: muestra la confirmación (GET) y borra el post solo si se confirma (POST)
+@login_required
 def eliminar_post(request, pk):
     post = get_object_or_404(Post, pk=pk)
     if request.method == "POST":

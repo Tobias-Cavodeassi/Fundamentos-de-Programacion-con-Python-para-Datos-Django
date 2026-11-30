@@ -190,3 +190,41 @@ h3 {
     padding: 0;
     margin: 0 0 0.3rem;
 }
+
+/* ---------- Usuarios ---------- */
+.menu form {
+    display: inline;
+}
+
+.boton-enlace {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #dce6f2;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    margin-left: 1.5rem;
+    padding: 0 0 0.2rem;
+}
+
+.boton-enlace:hover {
+    color: #ffffff;
+    border-bottom-color: #f5a623;
+}
+
+.formulario input[type="password"],
+.formulario input[type="email"] {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccd3da;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.formulario .helptext {
+    display: block;
+    color: #7f8c8d;
+    font-size: 0.85rem;
+}

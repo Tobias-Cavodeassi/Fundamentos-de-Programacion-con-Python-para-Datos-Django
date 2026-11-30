@@ -5,7 +5,9 @@
 {% block content %}
 <section class="seccion">
     <h2>Posts</h2>
+    {% if user.is_authenticated %}
     <p><a class="boton" href="{% url 'posts:crear_post' %}">+ Nuevo post</a></p>
+    {% endif %}
 
     {% for post in posts %}
     <article class="post">
@@ -19,8 +21,10 @@
         <p>{{ post.contenido|truncatewords:30 }}</p>
         <p class="acciones">
             <a href="{% url 'posts:detalle_post' post.pk %}">Ver</a>
+            {% if user.is_authenticated %}
             <a href="{% url 'posts:editar_post' post.pk %}">Editar</a>
             <a href="{% url 'posts:eliminar_post' post.pk %}">Eliminar</a>
+            {% endif %}
         </p>
     </article>
     {% empty %}
